@@ -1,4 +1,4 @@
-#!/bin/env python
+#!/usr/bin/env -S uv run python
 import argparse
 import os
 import re

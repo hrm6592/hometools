@@ -1,10 +1,23 @@
--- SQLite.sql
-.vscode
-.venv
+# IDE
+.vscode/
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local/test files
+test/
+
+# Windows
 desktop.ini
-test
-__pycache__
-src
+
+# その他雑多な一時ファイルやテストスクリプト
 .mix_feed_state.json
 .ruff_cache
 test_*
+
+# このプロジェクトではパッケージ用 src を使わないなら残してよい
+src/

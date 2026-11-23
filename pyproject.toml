@@ -18,9 +18,8 @@ typeCheckingMode = "standard"
 venvPath = "."
 venv = ".venv"
 
+[tool.uv]
+package = false
+
 [project.scripts]
 tools = "tools:main"
-
-[build-system]
-requires = ["uv_build>=0.12.12,<0.13.0"]
-build-backend = "uv_build"
