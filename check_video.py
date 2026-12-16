@@ -316,6 +316,12 @@ def main():
             """: [
                 "index"
             ],
+            # 4k688.com@T38-077.mp4
+            r"""^(?:4k688)\.com@
+                (?P<index>[A-Z]+?-[0-9]+?)
+            """: [
+                "index"
+            ]
         }
 
         # File name regularization
