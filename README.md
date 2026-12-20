@@ -100,7 +100,7 @@ uv run .\search_mail_archive.py '修理' --folder 'MailAndSettings\Sylpheed\Mail
 
 必要なランタイムや依存ツールはスクリプトごとに異なります。
 
-- **Python**: [pyproject.toml](pyproject.toml) は Python **3.15.2** に固定し、[.python-version](.python-version) も `3.15.2` です。Pyright の `pythonVersion` は言語バージョンを指定するため `3.15` のままです。`check_video.py` と `clear_torrent_files.py` は `syslog` を読み込むため、Unix 環境で利用します。
+- **Python**: [pyproject.toml](pyproject.toml) は Python **3.15 系**（`>=3.15,<3.16`）を指定し、[.python-version](.python-version) と Pyright の `pythonVersion` は `3.15` です。仮想環境が参照する Python を削除した場合は、移行先のパッチ番号まで明示して環境を再作成します（例：`uv sync --locked --python 3.15.3`）。`check_video.py` と `clear_torrent_files.py` は `syslog` を読み込むため、Unix 環境で利用します。
 - **Bash / Perl**: 主に Linux 向けです。MediaInfo、MPlayer、Avidemux などは使うツールに応じて別途用意します。
 - **Windows**: `.bat` はコマンドプロンプト、`Remove-KB.ps1` は Windows PowerShell を前提としています。
 - **CoffeeScript**: 既存の Hubot 環境に組み込むコードです。このフォルダーには Node.js の依存関係を定義する `package.json` はありません。

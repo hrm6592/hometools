@@ -1,5 +1,9 @@
 # Knowledge update log
 
+## 2026-12-20
+
+- Allowed [Python 3.15 patch updates](python-environment.md) in project metadata and the lockfile, keeping the interpreter and Pyright settings at `3.15`. Updated the README.
+
 ## 2026-11-09
 
 - **Update**: At the user's request, pinned Python to `3.15.2` in project metadata and the lockfile, aligned the README version, and updated [Python constraints](python-environment.md). The interpreter pin was already `3.15.2`; Pyright retains the `3.15` language setting.

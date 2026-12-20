@@ -18,21 +18,21 @@ sources:
     resource: ../.gitignore
 generated:
   by: codex/gpt-6
-  at: 2026-11-09T12:47:36Z
+  at: 2026-12-20T22:46:45+09:00
 ---
 
 # Declared environment
 
-Observed in repository configuration on 2026-11-09:
+Observed in repository configuration on 2026-11-09, with the Python pin updated on 2026-12-20:
 
-- Python requirement: `==3.15.2`; interpreter pin: `3.15.2`.
-  The project runtime is pinned to this exact patch version.[^project][^version]
+- Python requirement: `>=3.15,<3.16`; interpreter pin: `3.15`.
+  Patch updates within Python 3.15 are allowed.[^project][^version]
 - Direct dependencies: `beautifulsoup4>=4.15.0` and `requests>=2.34.2`.
   `uv.lock` contains the resolved dependencies.[^project][^lock]
 - Build backend: `uv_build`, constrained to `>=0.12.12,<0.13.0`.[^project]
 - Pyright targets Python `3.15`, uses `standard` checking, and looks for
   `.venv` under the project directory. Its language-version setting remains
-  `3.15`; the runtime patch pin is specified separately.[^project]
+  `3.15` across patch updates.[^project]
 
 When changing the runtime or dependencies, inspect the declarations and lockfile
 together. The [scraper contract](scraper-contract.md) identifies the shared
@@ -55,7 +55,7 @@ do not silently rename tests or change the ignore policy.[^ignore]
 
 # Known documentation discrepancies
 
-The README's Python version now agrees with the `3.15.2` pin. It still says
+The README's Python version agrees with the `3.15` pin. It still says
 dependencies are empty and requests is undeclared, contrary to the dependency
 configuration above. This remaining discrepancy is not a resolved decision to
 change dependencies or rewrite that README section. Recheck both sources when
