@@ -1,10 +1,13 @@
 #!/usr/bin/env -S uv run python
 import argparse
+import logging
 import os
 import re
 import sys
-from scrapers import DMMScraper, AVWikiScraper, AVWikiDBScraper, MissAVScraper
 
+from scrapers import AVWikiDBScraper, AVWikiScraper, DMMScraper, MissAVScraper
+
+logger = logging.getLogger(__name__)
 
 # --------------------------------------------------------------------
 ### ★★★ 要変更箇所 (ここから) ★★★
@@ -45,8 +48,8 @@ def fetch_movie_info(model_number: str) -> dict | None:
                 
                 print(f"  [成功] {scraper.source_name} から情報を取得しました。")
                 return info
-        except Exception as e:
-            print(f"  [エラー] {scraper.source_name} の処理中に予期せぬエラーが発生しました: {e}")
+        except Exception:
+            logger.exception(f"  [エラー] {scraper.source_name} の処理中に予期せぬエラーが発生しました")
             
     print("  [情報] Webから情報を取得できませんでした。")
     return None
@@ -100,8 +103,8 @@ def process_file(filepath: str) -> dict | None:
 
         return {"command": command, "performers": performers}
 
-    except Exception as e:
-        print(f"  [エラー] 処理中に予期せぬエラーが発生しました: {e}")
+    except Exception:
+        logger.exception("  [エラー] 処理中に予期せぬエラーが発生しました")
         return None
 
 

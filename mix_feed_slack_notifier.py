@@ -208,7 +208,7 @@ def fetch_latest_mixcloud_track(source: MixcloudSource) -> Track:
         raise RuntimeError("Mixcloud APIのJSONを解析できませんでした。") from exc
 
     if not isinstance(payload, dict):
-        raise RuntimeError("Mixcloud APIのレスポンス形式が不正です。")
+        raise TypeError("Mixcloud APIのレスポンス形式が不正です。")
 
     data = payload.get("data")
     if not isinstance(data, list) or not data:
@@ -216,7 +216,7 @@ def fetch_latest_mixcloud_track(source: MixcloudSource) -> Track:
 
     item = data[0]
     if not isinstance(item, dict):
-        raise RuntimeError("Mixcloud APIのミックス情報が不正です。")
+        raise TypeError("Mixcloud APIのミックス情報が不正です。")
 
     return Track(
         id=get_required_json_string(item, "key", "Mixcloud API"),
@@ -281,7 +281,7 @@ def load_previous_track_ids(state_path: Path) -> dict[str, str]:
         ) from exc
 
     if not isinstance(data, dict):
-        raise RuntimeError(f"状態ファイルの形式が不正です: {state_path}")
+        raise TypeError(f"状態ファイルの形式が不正です: {state_path}")
 
     feeds = data.get("feeds")
     if isinstance(feeds, dict):

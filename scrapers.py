@@ -1,5 +1,3 @@
-#!/bin/env python
-# -*- coding: utf-8 -*-
 
 """動画情報サイトからタイトルと出演者を取得するスクレイパー。"""
 
@@ -98,7 +96,7 @@ class BaseScraper(ABC):
                 continue
             final_performers.append(name)
 
-        return sorted(list(final_performers))
+        return sorted(final_performers)
 
 
 class DMMScraper(BaseScraper):
@@ -278,7 +276,7 @@ class AVWikiDBScraper(BaseScraper):
                 continue
             final_performers.append(name)
 
-        return sorted(list(final_performers))
+        return sorted(final_performers)
 
     def _fetch_title(
         self, soup: BeautifulSoup, performers_list: list[str]

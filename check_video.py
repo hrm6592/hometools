@@ -10,7 +10,7 @@ from datetime import timedelta
 from pathlib import Path
 from subprocess import PIPE, Popen, TimeoutExpired
 from types import NotImplementedType
-from typing import List, Self
+from typing import Self
 
 
 @dataclass
@@ -65,7 +65,7 @@ class _movie_info:
         except TimeoutExpired as e:
             syslog.syslog(
                 syslog.LOG_WARNING,
-                "{} failed for {}".format(self.__cmd, movie),
+                f"{self.__cmd} failed for {movie}",
             )
             syslog.syslog(syslog.LOG_INFO, ",".join(e.cmd))
             return None
@@ -83,7 +83,7 @@ class _movie_info:
         except ValueError:
             syslog.syslog(
                 syslog.LOG_WARNING,
-                "{} failed for {}".format(self.__cmd, movie),
+                f"{self.__cmd} failed for {movie}",
             )
             syslog.syslog(syslog.LOG_INFO, out)
             return None
@@ -142,10 +142,10 @@ class _db:
                 );
                 """
             )
-            cur.close
-            con.close
+            cur.close()
+            con.close()
 
-    def search_entry(self, filename: str) -> "list[_movie_info]":
+    def search_entry(self, filename: str) -> list[_movie_info]:
         con = sqlite3.connect(self.dbname)
         con.row_factory = sqlite3.Row
         ret: list[_movie_info] = []
@@ -160,8 +160,8 @@ class _db:
             r.codec = row["codec"]
             r.fps = row["fps"]
             ret.append(r)
-        cur.close
-        con.close
+        cur.close()
+        con.close()
 
         return ret
 
@@ -183,7 +183,7 @@ class _db:
                     mi.fps,
                 ),
             )
-        con.close
+        con.close()
 
     def update_entry(self, mi: _movie_info) -> None:
         pass
@@ -201,7 +201,7 @@ class _db:
             syslog.syslog(syslog.LOG_ERR, f"Entry {name} cannot delete")
             return -1
         finally:
-            con.close
+            con.close()
 
     def vacuum_table(self) -> None:
         con = sqlite3.connect(self.dbname)
@@ -212,14 +212,14 @@ class _db:
         except sqlite3.IntegrityError:
             syslog.syslog(syslog.LOG_ERR, "Cannot vacuum DB!")
         finally:
-            con.close
+            con.close()
 
-    def get_all_entry(self) -> "list[str]":
+    def get_all_entry(self) -> list[str]:
         con = sqlite3.connect(self.dbname)
         ret: list[str] = []
         with con:
             ret = con.execute("SELECT name from movie;").fetchall()
-        con.close
+        con.close()
         return ret
 
 
@@ -243,7 +243,7 @@ def main():
         else:
             return ""
 
-    def get_format_suffix(mi: _movie_info) -> "str":
+    def get_format_suffix(mi: _movie_info) -> str:
         """Check movie format and return proper suffix
 
         Args:
@@ -276,7 +276,7 @@ def main():
         ret: str = ""
         basename = filename.stem
         # print("Type: {}".format(type(basename)))
-        re_list: dict[str, List[None] | List[str]] = {
+        re_list: dict[str, list[None] | list[str]] = {
             # Already renamed for re-encoding.
             r"(?:720|1080)p$": [None],
             # My encording test files.
@@ -326,7 +326,7 @@ def main():
 
         # File name regularization
         for r, idx in re_list.items():
-            m = re.search(r, basename, re.X)
+            m = re.search(r, basename, re.VERBOSE)
             if m is None:
                 continue
             elif idx[0] == "index":
@@ -348,7 +348,7 @@ def main():
         if ret == "":
             syslog.syslog(
                 syslog.LOG_WARNING,
-                "Unsupported file name: {}".format(basename),
+                f"Unsupported file name: {basename}",
             )
             ret = basename
 
@@ -363,7 +363,7 @@ def main():
         if ext == NotImplementedType:
             syslog.syslog(
                 syslog.LOG_WARNING,
-                "Unknown file format: {}".format(mi.format),
+                f"Unknown file format: {mi.format}",
             )
             ret = ret + filename.suffix
         else:
@@ -480,7 +480,7 @@ def main():
             if file.analyze(e.name) is None:
                 syslog.syslog(
                     syslog.LOG_WARNING,
-                    "File analyse failed({})".format(e.name),
+                    f"File analyse failed({e.name})",
                 )
                 continue
             fname = regularization(e, file)
