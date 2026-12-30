@@ -6,6 +6,7 @@
 
 # Python cache
 __pycache__/
+.ruff_cache
 *.py[cod]
 
 # Local/test files
@@ -16,7 +17,6 @@ desktop.ini
 
 # その他雑多な一時ファイルやテストスクリプト
 .mix_feed_state.json
-.ruff_cache
 test_*
 
 # このプロジェクトではパッケージ用 src を使わないなら残してよい
