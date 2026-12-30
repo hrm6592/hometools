@@ -1,13 +1,12 @@
 import re
 import uuid
 from html.parser import HTMLParser
-from typing import Dict, List, Optional
 
 import requests
 
 
 class IndexParser(HTMLParser):
-    def __init__(self, download_links: Dict[str, str]) -> None:
+    def __init__(self, download_links: dict[str, str]) -> None:
         super().__init__()
         self.flag_id_tag: bool = False
         self.flag_link_tag = False
@@ -16,8 +15,8 @@ class IndexParser(HTMLParser):
         self.link: str | None = ""
         self.dl: dict[str, str] = download_links
 
-    def handle_starttag(self, tag: str, attrs: List[tuple[str, Optional[str]]]):
-        d: Dict[str, str | None] = dict(attrs)
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]):
+        d: dict[str, str | None] = dict(attrs)
         if "rel" in d and d["rel"] == "bookmark":
             self.flag_id_tag = True
             # print(d)
@@ -37,9 +36,9 @@ class RedirectorParser(HTMLParser):
     def handle_starttag(
         self,
         tag: str,
-        attrs: List[tuple[str, Optional[str]]],
+        attrs: list[tuple[str, str | None]],
     ):
-        d: Dict[str, str | None] = dict(attrs)
+        d: dict[str, str | None] = dict(attrs)
         # print(d)
         if (
             d.get("data-wpel-link") == "external"
@@ -69,9 +68,9 @@ class DLLinkParser_r_1img_tk(HTMLParser):
     def handle_starttag(
         self,
         tag: str,
-        attrs: List[tuple[str, Optional[str]]],
+        attrs: list[tuple[str, str | None]],
     ):
-        d: Dict[str, str | None] = dict(attrs)
+        d: dict[str, str | None] = dict(attrs)
         if tag == "div" and d.get("class", "") == "main":
             self.flag_found_torrent = True
             return
@@ -96,7 +95,7 @@ class DLLinkParser_r_1img_tk(HTMLParser):
             href = d.get("href", "")
             if href is not None:
                 fname = re.search(r"\/([\w\-\.]+\.torrent)$", href)
-                print("href: {}".format(href))
+                print(f"href: {href}")
                 r: requests.Response = requests.post(href, headers=headers)
                 if fname and type(r.content) is bytes:
                     # print("Output: {}".format(fname[1]))
@@ -115,9 +114,9 @@ class DLLinkParser_mgate_xyz(HTMLParser):
     def handle_starttag(
         self,
         tag: str,
-        attrs: List[tuple[str, Optional[str]]],
+        attrs: list[tuple[str, str | None]],
     ):
-        d: Dict[str, str | None] = dict(attrs)
+        d: dict[str, str | None] = dict(attrs)
         # print(d)
         if tag == "form":
             self.flg_found_torrent_id = True

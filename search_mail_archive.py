@@ -6,10 +6,6 @@ Numeric MH message files and .eml files are searched, including subfolders.
 """
 
 import argparse
-from email import policy
-from email.parser import BytesParser
-from html import unescape
-from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import subprocess
@@ -17,7 +13,10 @@ import sys
 import tempfile
 import unicodedata
 import warnings
-
+from email import policy
+from email.parser import BytesParser
+from html import unescape
+from pathlib import Path, PureWindowsPath
 
 DEFAULT_ARCHIVE = Path(
     r"Z:\Backups\Delphinus\Mail&Settings\MailAndSettings_20241113.7z"

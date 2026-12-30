@@ -33,15 +33,13 @@ def main():
     entries = Path(args.homedir)
     if not os.path.exists(entries):
         raise NotADirectoryError
-    syslog.syslog(syslog.LOG_INFO, "TorrentDir: {}".format(  # type: ignore
-        args.homedir))
+    syslog.syslog(syslog.LOG_INFO, f"TorrentDir: {args.homedir}")
     os.chdir(args.homedir)
 
     resumes = Path(args.resumedir)
     if not resumes.is_dir():
         raise NotADirectoryError
-    syslog.syslog(syslog.LOG_INFO, "ResumeDir: {}".format(  # type: ignore
-        args.resumedir))
+    syslog.syslog(syslog.LOG_INFO, f"ResumeDir: {args.resumedir}")
     resume_files = list(resumes.iterdir())
 
     target_suffix = re.compile(r".torrent$")
@@ -53,18 +51,16 @@ def main():
         # Some invalid torrent file does not have any information.
         if torrent.name is None:
             syslog.syslog(  # type: ignore
-                syslog.LOG_WARNING, "Torrent {} does not have name!".format(  # type: ignore
-                    e.name)
+                syslog.LOG_WARNING, f"Torrent {e.name} does not have name!"
             )
             e.unlink()
             continue
 
         for f in resume_files:
-            if re.search("^{}".format(re.escape(str(torrent.name))), f.name):
+            if re.search(f"^{re.escape(str(torrent.name))}", f.name):
                 break
         else:
-            syslog.syslog(syslog.LOG_DEBUG, "Unlink {}".format(  # type: ignore
-                e.name))
+            syslog.syslog(syslog.LOG_DEBUG, f"Unlink {e.name}")
             e.unlink()
             continue
 
